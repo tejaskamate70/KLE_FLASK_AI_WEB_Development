@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Order placed · FreshWash{% endblock %}
+{% block content %}
+<section class="inner-page success-page"><div class="success-icon">✓</div><div class="eyebrow">THAT'S A WRAP</div><h1>Thanks, {{ customer }}<em>!</em></h1><p>Your demo order <b>#{{ order_id }}</b> has been recorded.</p><h2>Order total: ₹{{ total }}</h2><p class="muted">This is a learning project. No real payment or delivery is arranged.</p><a class="button button-dark" href="{{ url_for('home') }}">Back to FreshWash ↗</a></section>
+{% endblock %}

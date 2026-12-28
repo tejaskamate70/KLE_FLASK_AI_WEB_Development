@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · FreshWash{% endblock %}
+{% block content %}
+<section class="inner-page product-form-page">
+  <div class="eyebrow">PRODUCT MANAGEMENT</div><h1>{{ heading.split(' ')[0] }} <em>{{ ' '.join(heading.split(' ')[1:]) }}.</em></h1>
+  <form class="product-admin-form" method="post">
+    <label>Product name<input name="name" required maxlength="100" value="{{ request.form.get('name', product[1] if product else '') }}" placeholder="FreshWash Ultra"></label>
+    <label>Description<textarea name="description" required maxlength="500" rows="4" placeholder="Describe this product">{{ request.form.get('description', product[2] if product else '') }}</textarea></label>
+    <div class="form-two"><label>Price (₹)<input type="number" name="price" min="0" step="0.01" required value="{{ request.form.get('price', product[3] if product else '') }}"></label><label>Category<select name="category" required>{% for c in ['Laundry','Care','Home'] %}<option value="{{ c }}" {% if request.form.get('category', product[5] if product else 'Laundry') == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label></div>
+    <label>Product emoji / icon<input name="emoji" maxlength="8" value="{{ request.form.get('emoji', product[4] if product else '🫧') }}" placeholder="🫧"></label>
+    <div class="form-actions"><button class="button button-dark" type="submit">Save product ↗</button><a class="button button-light" href="{{ url_for('admin_products') }}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}

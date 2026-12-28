@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Checkout · FreshWash{% endblock %}
+{% block content %}
+<section class="inner-page checkout-page">
+  <div class="eyebrow">ALMOST YOURS</div><h1>Checkout <em>time.</em></h1>
+  <div class="checkout-layout">
+    <form class="checkout-form" method="post">
+      <label>Full name<input name="customer" required placeholder="Your name"></label>
+      <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+      <label>Delivery address<textarea name="address" required rows="4" placeholder="House / street / city / PIN code"></textarea></label>
+      <button class="button button-dark" type="submit">Place demo order ↗</button>
+      <small class="muted">Demo checkout only — no payment is collected.</small>
+    </form>
+    <aside class="order-summary"><h3>Your order</h3>{% for p in items %}<div class="summary-row"><span>{{ p[1] }} × {{ cart.get(p[0]|string) }}</span><b>₹{{ p[3] * cart.get(p[0]|string) }}</b></div>{% endfor %}<div class="summary-total"><span>Total</span><strong>₹{{ total }}</strong></div></aside>
+  </div>
+</section>
+{% endblock %}

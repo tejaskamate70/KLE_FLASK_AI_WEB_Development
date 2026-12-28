@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy reveal">
+    <div class="eyebrow"><span></span> THE EVERYDAY CLEAN, UPGRADED</div>
+    <h1>Make room<br>for <em>fresh.</em></h1>
+    <p>Thoughtful home and laundry essentials that make the everyday feel a little more extraordinary.</p>
+    <a class="button button-dark" href="#shop">Explore the collection <b>↗</b></a>
+    <a href="/customers">Manage Customers</a>
+    <div class="hero-note"><span>✦ ✦ ✦ ✦ ✦</span> Loved for the little things</div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="sun-disc"></div>
+    <div class="hero-bottle">
+      <div class="bottle-cap"></div><div class="bottle-label"><span>freshwash</span><b>ULTRA<br>CLEAN</b><small>everyday detergent</small><i>✳</i></div>
+    </div>
+    <div class="float-bubble bubble-a">✳</div><div class="float-bubble bubble-b">✦</div>
+    <div class="hero-sticker">A FRESH<br>START <span>↗</span></div>
+  </div>
+  <div class="hero-bottom"><span>01 / 03</span><span>DESIGNED FOR YOUR EVERYDAY</span><span>SCROLL TO DISCOVER ↓</span></div>
+</section>
+
+<section class="ticker"><div>FRESH FEELING ✳ EVERYDAY ESSENTIALS ✳ A BRIGHTER CLEAN ✳ FRESH FEELING ✳ EVERYDAY ESSENTIALS ✳</div></section>
+
+<section class="shop-section section-pad" id="shop">
+  <div class="section-heading reveal"><div><div class="eyebrow">THE FRESHWASH EDIT</div><h2>Good things<br><em>for every wash.</em></h2></div><p>Meet your new clean routine.<br>Simple essentials, thoughtfully picked.</p></div>
+  <div class="filters">
+    {% for category in categories %}
+      <a class="filter {% if selected == category %}active{% endif %}" href="{{ url_for('home', category=category) }}#shop">{{ category }}</a>
+    {% endfor %}
+  </div>
+  <div class="product-grid">
+    {% for p in products %}
+    <article class="product-card reveal">
+      <div class="product-visual visual-{{ loop.index }}"><span class="product-tag">FRESH PICK</span><div class="product-emoji">{{ p[4] }}</div><div class="visual-caption">FRESHWASH<br>COLLECTION</div><span class="sparkle">✳</span></div>
+      <div class="product-info"><div><h3>{{ p[1] }}</h3><p>{{ p[2] }}</p></div><strong>₹{{ p[3] }}</strong></div>
+      <form method="post" action="{{ url_for('add_to_cart', product_id=p[0]) }}"><button class="add-button" type="submit">Add to bag <span>＋</span></button></form>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="story-section section-pad" id="story">
+  <div class="story-art reveal"><div class="story-circle">✳</div><div class="story-word">GOOD<br>VIBRATIONS</div><span class="story-leaf">❋</span></div>
+  <div class="story-copy reveal"><div class="eyebrow">A LITTLE MORE JOY IN THE ROUTINE</div><h2>Clean can feel<br><em>like sunshine.</em></h2><p>We believe the everyday deserves a little extra care. FreshWash brings together useful essentials, cheerful design and a fresh perspective on home care.</p><a href="#benefits" class="text-link">Get to know us <span>↗</span></a></div>
+</section>
+
+<section class="benefits section-pad" id="benefits">
+  <div class="eyebrow">THE FRESHWASH PROMISE</div><h2>Little details.<br><em>Better everyday.</em></h2>
+  <div class="benefit-grid"><div><span>01</span><h3>Easy essentials</h3><p>Everyday products that fit right into your routine.</p></div><div><span>02</span><h3>Fresh thinking</h3><p>A cheerful approach to the jobs that keep life moving.</p></div><div><span>03</span><h3>Made for you</h3><p>Simple choices for a home that feels like yours.</p></div></div>
+</section>
+{% endblock %}

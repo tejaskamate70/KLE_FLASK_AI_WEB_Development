@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Your Bag · FreshWash{% endblock %}
+{% block content %}
+<section class="inner-page">
+  <div class="eyebrow">YOUR FRESH FINDS</div><h1>Your <em>bag.</em></h1>
+  {% if items %}
+  <form method="post" action="{{ url_for('update_cart') }}">
+    <div class="cart-list">
+    {% for item in items %}
+      <div class="cart-row"><div class="cart-icon">{{ item.emoji }}</div><div class="cart-name"><h3>{{ item.name }}</h3><p>₹{{ item.price }} each</p></div><label>Qty <input type="number" min="0" max="20" name="{{ item.id }}" value="{{ item.qty }}"></label><strong>₹{{ item.subtotal }}</strong></div>
+    {% endfor %}
+    </div>
+    <div class="cart-actions"><button class="button button-light" type="submit">Update bag</button><div class="total">Subtotal <strong>₹{{ total }}</strong></div></div>
+  </form>
+  <a class="button button-dark" href="{{ url_for('checkout') }}">Continue to checkout ↗</a>
+  {% else %}<div class="empty-cart"><div>🛍️</div><h2>Your bag is taking a little nap.</h2><p>Explore the collection and find your fresh favourites.</p><a class="button button-dark" href="{{ url_for('home') }}#shop">Shop the collection</a></div>{% endif %}
+</section>
+{% endblock %}
